@@ -64,3 +64,13 @@ The project includes a unit test for one business use case (`GetProductsUseCaseT
 1.  Open the project in **Android Studio** or **IntelliJ IDEA**.
 2.  Navigate to `shared/src/commonTest/kotlin/com/revest/productbrowser/domain/usecase/SearchProductsUseCaseTest`.
 3.  Run the tests using the gutter icons next to the test class or function names.
+
+## 4. Trade-offs and Assumptions
+
+| Area | Trade-off/Assumption | Rationale |
+| :--- | :--- | :--- |
+| **Image Loading** | Image placeholders (`Text("IMG")`) are used instead of actual images. | Implementing a cross-platform image loading solution (e.g., Coil for Compose Multiplatform) is non-trivial and outside the core scope of Clean Architecture and KMM evaluation. This was deferred to keep the focus on the core requirements. |
+| **Error Handling** | Basic `Result<T>` wrapper is used in the Domain layer. Error messages are simple strings displayed in the UI. | For a prototype, this is sufficient. A production application would require a more robust, sealed class-based error hierarchy (e.g., `NetworkError`, `SerializationError`, `DomainError`). |
+| **Dependency Injection** | Manual Dependency Injection via a simple `DI` object is used. | The requirement stated that DI is optional (manual is acceptable). This approach is simple and effective for a small prototype but would be replaced by a framework like Koin or Hilt/Kodein in a larger project. |
+| **Pagination** | The initial product list fetches the first 30 products (`skip=0`, `limit=30`). No infinite scroll or manual pagination is implemented. | The core requirement was to "View a list of products." Implementing full pagination was considered a secondary optimization outside the core scope. |
+| **Filtering** | The category filtering feature uses the dedicated `/products/category/{category}` API endpoint, which does not support pagination. | The API's design dictates this. The implementation assumes that the list of products for a single category is small enough for a single request. |
